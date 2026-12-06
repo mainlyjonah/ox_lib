@@ -4,9 +4,10 @@ import { useNuiEvent } from "../../hooks/useNuiEvent";
 import { fetchNui } from "../../utils/fetchNui";
 import ScaleFade from "../../transitions/ScaleFade";
 import type { ProgressbarProps } from "../../typings";
-import { ACCENT, accentAlpha, FONT, panel } from "../../theme";
+import { ACCENT, FONT } from "../../theme";
 
-const WIDTH = 340;
+const WIDTH = 324;
+const CHEVRONS = 28;
 
 const useStyles = createStyles((theme) => ({
   wrapper: {
@@ -19,60 +20,64 @@ const useStyles = createStyles((theme) => ({
     position: "absolute",
   },
   container: {
-    ...panel(theme),
     width: WIDTH,
-    padding: "10px 12px 12px",
   },
   header: {
-    marginBottom: 8,
+    marginBottom: 6,
+    padding: "0 1px",
     flexWrap: "nowrap",
   },
   label: {
     fontFamily: FONT,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 600,
-    color: theme.colors.dark[0],
+    color: "#fff",
+    textShadow: "0 1px 3px rgba(0, 0, 0, 0.8)",
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
   },
   percent: {
     fontFamily: FONT,
-    fontSize: 13,
-    fontWeight: 600,
-    color: ACCENT,
+    fontSize: 14,
+    fontWeight: 500,
+    color: "#fff",
+    textShadow: "0 1px 3px rgba(0, 0, 0, 0.8)",
     fontVariantNumeric: "tabular-nums",
-    minWidth: 38,
-    textAlign: "right",
   },
-  track: {
-    position: "relative",
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.colors.dark[5],
-    overflow: "hidden",
+  box: {
+    display: "flex",
+    alignItems: "center",
+    height: 30,
+    padding: "0 7px",
+    backgroundColor: "rgba(18, 18, 22, 0.55)",
+    border: `1px solid ${theme.colors.dark[3]}`,
+    borderRadius: 2,
   },
-  bar: {
-    position: "relative",
-    height: "100%",
-    borderRadius: 4,
-    background: `linear-gradient(90deg, ${theme.colors.brand[7]} 0%, ${ACCENT} 100%)`,
-    boxShadow: `0 0 10px ${accentAlpha(0.6)}`,
-    overflow: "hidden",
-    "&::after": {
-      content: '""',
-      position: "absolute",
-      top: 0,
-      bottom: 0,
-      width: "30%",
-      background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent)",
-      animation: "progress-shine 1.4s linear infinite",
-    },
+  chevrons: {
+    display: "flex",
+    flex: 1,
+  },
+  chevron: {
+    flex: 1,
+    height: 11,
+    // ► arrow shape
+    clipPath: "polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%)",
+    marginRight: -1,
+    backgroundColor: theme.colors.dark[4],
+    transition: "background-color 120ms linear",
+  },
+  chevronFilled: {
+    backgroundColor: ACCENT,
+  },
+  // invisible element that drives the duration (same timing as stock ox_lib)
+  timer: {
+    height: 0,
   },
 }));
 
 const Progressbar: React.FC = () => {
-  const { classes } = useStyles();
+  const { classes, cx } = useStyles();
   const [visible, setVisible] = React.useState(false);
   const [label, setLabel] = React.useState("");
   const [duration, setDuration] = React.useState(0);
@@ -110,6 +115,8 @@ const Progressbar: React.FC = () => {
     startCounter(data.duration);
   });
 
+  const filled = Math.round((percent / 100) * CHEVRONS);
+
   return (
     <>
       <Box className={classes.wrapper}>
@@ -119,19 +126,21 @@ const Progressbar: React.FC = () => {
               <Text className={classes.label}>{label}</Text>
               <Text className={classes.percent}>{percent}%</Text>
             </Group>
-            <Box className={classes.track}>
-              <Box
-                className={classes.bar}
-                onAnimationEnd={(e) => {
-                  // ignore the looping shine animation of the ::after element
-                  if (e.animationName === "progress-bar") setVisible(false);
-                }}
-                sx={{
-                  animation: "progress-bar linear",
-                  animationDuration: `${duration}ms`,
-                }}
-              />
+            <Box className={classes.box}>
+              <Box className={classes.chevrons}>
+                {Array.from({ length: CHEVRONS }, (_, index) => (
+                  <Box key={index} className={cx(classes.chevron, index < filled && classes.chevronFilled)} />
+                ))}
+              </Box>
             </Box>
+            <Box
+              className={classes.timer}
+              onAnimationEnd={() => setVisible(false)}
+              sx={{
+                animation: "progress-bar linear",
+                animationDuration: `${duration}ms`,
+              }}
+            />
           </Box>
         </ScaleFade>
       </Box>

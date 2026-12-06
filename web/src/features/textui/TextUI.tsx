@@ -12,17 +12,34 @@ import { ACCENT, accentAlpha, BACKGROUND, FONT, panel } from "../../theme";
 // Turns "[E] - Open bank" / "[E] Open bank" into a key badge + text
 const KEY_PATTERN = /^\s*\[([^\]]{1,10})\]\s*[-–:]?\s*/;
 
+/**
+ * true  = every TextUI is shown centred just above the progress bar, whatever position a script asks for
+ * false = use the position the script passes (stock ox_lib behaviour, default right-center)
+ */
+const ABOVE_PROGRESSBAR = true;
+
 const useStyles = createStyles((theme, params: { position?: TextUiPosition }) => ({
-  wrapper: {
-    height: "100%",
-    width: "100%",
-    position: "absolute",
-    display: "flex",
-    alignItems:
-      params.position === "top-center" ? "baseline" : params.position === "bottom-center" ? "flex-end" : "center",
-    justifyContent:
-      params.position === "right-center" ? "flex-end" : params.position === "left-center" ? "flex-start" : "center",
-  },
+  wrapper: ABOVE_PROGRESSBAR
+    ? {
+        height: "100%",
+        width: "100%",
+        position: "absolute",
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "center",
+        // progress bar sits centred in the bottom 20% (centre = 10vh), ~56px tall -> keep a gap above it
+        paddingBottom: "calc(10vh + 40px)",
+      }
+    : {
+        height: "100%",
+        width: "100%",
+        position: "absolute",
+        display: "flex",
+        alignItems:
+          params.position === "top-center" ? "baseline" : params.position === "bottom-center" ? "flex-end" : "center",
+        justifyContent:
+          params.position === "right-center" ? "flex-end" : params.position === "left-center" ? "flex-start" : "center",
+      },
   container: {
     ...panel(theme),
     fontSize: 14,

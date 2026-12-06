@@ -6,7 +6,7 @@ import { isIconUrl } from "../../../../utils/isIconUrl";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import MarkdownComponents from "../../../../config/MarkdownComponents";
 import LibIcon from "../../../../components/LibIcon";
-import { ACCENT, accentAlpha, FONT, panel } from "../../../../theme";
+import { ACCENT, FONT, HOVER_BG, panel } from "../../../../theme";
 
 const openMenu = (id: string | undefined) => {
   fetchNui<ContextMenuProps>("openContext", { id: id, back: false });
@@ -35,7 +35,7 @@ const useStyles = createStyles((theme, params: { disabled?: boolean; readOnly?: 
     padding: "10px 12px",
     transition: "background-color 120ms ease, border-color 120ms ease",
     "&:hover": {
-      backgroundColor: params.readOnly ? "rgba(18, 18, 22, 0.94)" : accentAlpha(0.1),
+      backgroundColor: params.readOnly ? "rgba(18, 18, 22, 0.94)" : HOVER_BG,
       borderColor: params.readOnly ? theme.colors.dark[5] : ACCENT,
       cursor: params.readOnly ? "unset" : "pointer",
     },

@@ -42,6 +42,9 @@ export const FONT = "Poppins, Roboto, sans-serif";
 /** rgba() helper for the accent colour */
 export const accentAlpha = (alpha: number) => `rgba(59, 210, 168, ${alpha})`;
 
+/** Solid hover / selected background for menus (accent mixed into BACKGROUND, nearly opaque) */
+export const HOVER_BG = "rgba(29, 70, 62, 0.97)";
+
 /** Shared look of every floating panel (menus, notifications, text ui, dialogs…) */
 export const panel = (theme: MantineTheme): CSSObject => ({
   backgroundColor: "rgba(18, 18, 22, 0.94)",

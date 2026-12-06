@@ -5,7 +5,7 @@ import type { MenuItem } from "../../../typings";
 import { isIconUrl } from "../../../utils/isIconUrl";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import LibIcon from "../../../components/LibIcon";
-import { ACCENT, accentAlpha } from "../../../theme";
+import { ACCENT, accentAlpha, HOVER_BG } from "../../../theme";
 
 interface Props {
   item: MenuItem;
@@ -26,7 +26,7 @@ const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
     color: theme.colors.dark[0],
     transition: "background-color 100ms ease, border-color 100ms ease",
     "&:focus": {
-      backgroundColor: accentAlpha(0.12),
+      backgroundColor: HOVER_BG,
       borderColor: accentAlpha(0.6),
       outline: "none",
     },

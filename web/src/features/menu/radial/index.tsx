@@ -8,7 +8,7 @@ import ScaleFade from "../../../transitions/ScaleFade";
 import type { RadialMenuItem } from "../../../typings";
 import { useLocales } from "../../../providers/LocaleProvider";
 import LibIcon from "../../../components/LibIcon";
-import { ACCENT, accentAlpha, BACKGROUND, FONT } from "../../../theme";
+import { ACCENT, accentAlpha, BACKGROUND, FONT, HOVER_BG } from "../../../theme";
 
 const useStyles = createStyles((theme) => ({
   wrapper: {
@@ -30,7 +30,7 @@ const useStyles = createStyles((theme) => ({
       transition: "fill 120ms ease",
     },
     "&:hover": {
-      fill: "rgba(30, 58, 52, 0.95)",
+      fill: HOVER_BG,
       cursor: "pointer",
       "> g > text": {
         fill: ACCENT,

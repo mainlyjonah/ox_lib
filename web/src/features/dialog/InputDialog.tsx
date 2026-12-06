@@ -59,8 +59,8 @@ const InputDialog: React.FC = () => {
                   row.default === true
                   ? new Date().getTime()
                   : Array.isArray(row.default)
-                    ? row.default.map((date) => new Date(date).getTime())
-                    : row.default && new Date(row.default).getTime()
+                  ? row.default.map((date) => new Date(date).getTime())
+                  : row.default && new Date(row.default).getTime()
                 : row.default
               : row.checked,
         } || { value: null },
@@ -183,7 +183,7 @@ const InputDialog: React.FC = () => {
               >
                 {locale.ui.cancel}
               </Button>
-              <Button uppercase variant="light" type="submit">
+              <Button uppercase variant="filled" type="submit">
                 {locale.ui.confirm}
               </Button>
             </Group>

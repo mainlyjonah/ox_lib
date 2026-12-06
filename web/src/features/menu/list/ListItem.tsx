@@ -5,6 +5,7 @@ import type { MenuItem } from "../../../typings";
 import { isIconUrl } from "../../../utils/isIconUrl";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import LibIcon from "../../../components/LibIcon";
+import { ACCENT, accentAlpha } from "../../../theme";
 
 interface Props {
   item: MenuItem;
@@ -15,13 +16,18 @@ interface Props {
 
 const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
   buttonContainer: {
+    position: "relative",
     backgroundColor: theme.colors.dark[6],
+    border: `1px solid transparent`,
     borderRadius: theme.radius.md,
     padding: 2,
     height: 60,
     scrollMargin: 8,
+    color: theme.colors.dark[0],
+    transition: "background-color 100ms ease, border-color 100ms ease",
     "&:focus": {
-      backgroundColor: theme.colors.dark[4],
+      backgroundColor: accentAlpha(0.12),
+      borderColor: accentAlpha(0.6),
       outline: "none",
     },
   },
@@ -41,7 +47,7 @@ const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
   },
   icon: {
     fontSize: 24,
-    color: params.iconColor || theme.colors.dark[2],
+    color: params.iconColor || ACCENT,
   },
   label: {
     color: theme.colors.dark[2],
@@ -51,7 +57,7 @@ const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
   },
   chevronIcon: {
     fontSize: 14,
-    color: theme.colors.dark[2],
+    color: ACCENT,
   },
   scrollIndexValue: {
     color: theme.colors.dark[2],
@@ -126,8 +132,8 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
             <Text className={classes.progressLabel}>{item.label}</Text>
             <Progress
               value={item.progress}
-              color={item.colorScheme || "dark.0"}
-              styles={(theme) => ({ root: { backgroundColor: theme.colors.dark[3] } })}
+              color={item.colorScheme || "brand"}
+              styles={(theme) => ({ root: { backgroundColor: theme.colors.dark[4] } })}
             />
           </Stack>
         ) : (

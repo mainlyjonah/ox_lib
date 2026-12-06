@@ -4,6 +4,7 @@ import Indicator from "./indicator";
 import { fetchNui } from "../../utils/fetchNui";
 import { Box, createStyles } from "@mantine/core";
 import type { GameDifficulty, SkillCheckProps } from "../../typings";
+import { ACCENT, accentAlpha, BACKGROUND, FONT } from "../../theme";
 
 export const circleCircumference = 2 * 50 * Math.PI;
 
@@ -26,7 +27,7 @@ const useStyles = createStyles((theme, params: { difficultyOffset: number }) => 
     height: 500,
   },
   track: {
-    fill: "transparent",
+    fill: "rgba(18, 18, 22, 0.85)",
     stroke: theme.colors.dark[5],
     strokeWidth: 8,
     r: 50,
@@ -41,7 +42,8 @@ const useStyles = createStyles((theme, params: { difficultyOffset: number }) => 
   },
   skillArea: {
     fill: "transparent",
-    stroke: theme.fn.primaryColor(),
+    stroke: ACCENT,
+    filter: `drop-shadow(0 0 4px ${accentAlpha(0.8)})`,
     strokeWidth: 8,
     r: 50,
     cx: 250,
@@ -56,7 +58,8 @@ const useStyles = createStyles((theme, params: { difficultyOffset: number }) => 
     },
   },
   indicator: {
-    stroke: "red",
+    stroke: "#ffffff",
+    filter: "drop-shadow(0 0 4px rgba(255, 255, 255, 0.8))",
     strokeWidth: 16,
     fill: "transparent",
     r: 50,
@@ -76,19 +79,22 @@ const useStyles = createStyles((theme, params: { difficultyOffset: number }) => 
     left: "50%",
     top: "50%",
     transform: "translate(-50%, -50%)",
-    backgroundColor: theme.colors.dark[5],
-    width: 25,
-    height: 25,
+    backgroundColor: ACCENT,
+    color: BACKGROUND,
+    fontFamily: FONT,
+    boxShadow: `0 0 12px ${accentAlpha(0.6)}`,
+    width: 28,
+    height: 28,
     textAlign: "center",
-    borderRadius: 5,
+    borderRadius: 6,
     fontSize: 16,
-    fontWeight: 500,
+    fontWeight: 700,
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
     "@media (min-height: 1440px)": {
-      width: 30,
-      height: 30,
+      width: 34,
+      height: 34,
       fontSize: 22,
     },
   },
@@ -171,10 +177,10 @@ const SkillCheck: React.FC = () => {
                 skillCheck.difficulty === "easy"
                   ? 1
                   : skillCheck.difficulty === "medium"
-                    ? 1.5
-                    : skillCheck.difficulty === "hard"
-                      ? 1.75
-                      : skillCheck.difficulty.speedMultiplier
+                  ? 1.5
+                  : skillCheck.difficulty === "hard"
+                  ? 1.75
+                  : skillCheck.difficulty.speedMultiplier
               }
               handleComplete={handleComplete}
               className={classes.indicator}

@@ -8,6 +8,7 @@ import ReactMarkdown from "react-markdown";
 import HeaderButton from "./components/HeaderButton";
 import ScaleFade from "../../../transitions/ScaleFade";
 import MarkdownComponents from "../../../config/MarkdownComponents";
+import { accentBar, FONT, panel } from "../../../theme";
 
 const openMenu = (id: string | undefined) => {
   fetchNui<ContextMenuProps>("openContext", { id: id, back: true });
@@ -24,26 +25,31 @@ const useStyles = createStyles((theme, params: { position?: ContextMenuPosition 
   },
   header: {
     justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 10,
+    alignItems: "stretch",
+    marginBottom: 8,
     gap: 6,
   },
   titleContainer: {
-    borderRadius: 4,
+    ...panel(theme),
+    position: "relative",
+    overflow: "hidden",
     flex: "1 85%",
-    backgroundColor: theme.colors.dark[6],
+    "&::before": accentBar(),
   },
   titleText: {
     color: theme.colors.dark[0],
-    padding: 6,
-    textAlign: "center",
+    fontFamily: FONT,
+    fontWeight: 600,
+    fontSize: 15,
+    padding: "9px 12px 9px 16px",
+    textAlign: "left",
   },
   buttonsContainer: {
     maxHeight: 560,
     overflowY: "scroll",
   },
   buttonsFlexWrapper: {
-    gap: 3,
+    gap: 5,
   },
 }));
 

@@ -1,12 +1,25 @@
 import { useNuiEvent } from "../../hooks/useNuiEvent";
 import { toast, Toaster } from "react-hot-toast";
 import ReactMarkdown from "react-markdown";
-import { Box, Center, createStyles, Group, keyframes, RingProgress, Stack, Text, ThemeIcon } from "@mantine/core";
+import {
+  Box,
+  Center,
+  createStyles,
+  Group,
+  keyframes,
+  MantineTheme,
+  RingProgress,
+  Stack,
+  Text,
+  ThemeIcon,
+  useMantineTheme,
+} from "@mantine/core";
 import React, { useState } from "react";
 import tinycolor from "tinycolor2";
 import type { NotificationProps } from "../../typings";
 import MarkdownComponents from "../../config/MarkdownComponents";
 import LibIcon from "../../components/LibIcon";
+import { FONT, panel } from "../../theme";
 
 import type { ToastPosition } from "react-hot-toast";
 
@@ -49,30 +62,37 @@ const isCustomPosition = (position: string): position is CustomPosition => posit
 
 const useStyles = createStyles((theme) => ({
   container: {
+    ...panel(theme),
+    position: "relative",
+    overflow: "hidden",
     width: 300,
     height: "fit-content",
-    backgroundColor: theme.colors.dark[6],
-    color: theme.colors.dark[0],
-    padding: 12,
-    borderRadius: theme.radius.sm,
-    fontFamily: "Roboto",
-    boxShadow: theme.shadows.sm,
+    padding: "12px 14px 12px 16px",
+  },
+  accent: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 3,
   },
   title: {
-    fontWeight: 500,
+    fontFamily: FONT,
+    fontWeight: 600,
+    fontSize: 14,
     lineHeight: "normal",
   },
   description: {
     fontSize: 12,
-    color: theme.colors.dark[2],
-    fontFamily: "Roboto",
-    lineHeight: "normal",
+    color: theme.colors.dark[1],
+    fontFamily: FONT,
+    lineHeight: 1.45,
   },
   descriptionOnly: {
-    fontSize: 14,
-    color: theme.colors.dark[2],
-    fontFamily: "Roboto",
-    lineHeight: "normal",
+    fontSize: 13,
+    color: theme.colors.dark[0],
+    fontFamily: FONT,
+    lineHeight: 1.45,
   },
 }));
 
@@ -116,8 +136,16 @@ const durationCircle = keyframes({
   "100%": { strokeDasharray: `${15.1 * 2 * Math.PI}, 0` },
 });
 
+// "red.6" -> hex, anything else is returned unchanged
+const resolveColor = (theme: MantineTheme, color: string) => {
+  const [name, shade] = color.split(".");
+  const palette = theme.colors[name];
+  return palette ? palette[shade !== undefined ? +shade : 5] : color;
+};
+
 const Notifications: React.FC = () => {
   const { classes } = useStyles();
+  const theme = useMantineTheme();
   const [toastKey, setToastKey] = useState(0);
 
   useNuiEvent<NotificationProps>("notify", (data) => {
@@ -166,13 +194,13 @@ const Notifications: React.FC = () => {
           iconColor = "red.6";
           break;
         case "success":
-          iconColor = "teal.6";
+          iconColor = "green.5";
           break;
         case "warning":
-          iconColor = "yellow.6";
+          iconColor = "yellow.5";
           break;
         default:
-          iconColor = "blue.6";
+          iconColor = "brand.5";
           break;
       }
     } else {
@@ -188,6 +216,13 @@ const Notifications: React.FC = () => {
           }}
           className={`${classes.container}`}
         >
+          <Box
+            className={classes.accent}
+            sx={{
+              backgroundColor: resolveColor(theme, iconColor),
+              boxShadow: `0 0 12px ${resolveColor(theme, iconColor)}`,
+            }}
+          />
           <Group noWrap spacing={12}>
             {data.icon && (
               <>

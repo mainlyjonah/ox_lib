@@ -10,7 +10,8 @@ import MarkdownComponents from "../../config/MarkdownComponents";
 
 const useStyles = createStyles((theme) => ({
   contentStack: {
-    color: theme.colors.dark[2],
+    color: theme.colors.dark[1],
+    fontSize: 14,
   },
 }));
 
@@ -72,12 +73,7 @@ const AlertDialog: React.FC = () => {
                 {dialogData.labels?.cancel || locale.ui.cancel}
               </Button>
             )}
-            <Button
-              uppercase
-              variant={dialogData.cancel ? "light" : "default"}
-              color={dialogData.cancel ? theme.primaryColor : undefined}
-              onClick={() => closeAlert("confirm")}
-            >
+            <Button uppercase variant="filled" color={theme.primaryColor} onClick={() => closeAlert("confirm")}>
               {dialogData.labels?.confirm || locale.ui.confirm}
             </Button>
           </Group>

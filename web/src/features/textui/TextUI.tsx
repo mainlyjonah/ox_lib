@@ -1,12 +1,16 @@
 import React from "react";
 import { useNuiEvent } from "../../hooks/useNuiEvent";
-import { Box, createStyles, Group } from "@mantine/core";
+import { Box, createStyles, Group, Stack } from "@mantine/core";
 import ReactMarkdown from "react-markdown";
 import ScaleFade from "../../transitions/ScaleFade";
 import remarkGfm from "remark-gfm";
 import type { TextUiPosition, TextUiProps } from "../../typings";
 import MarkdownComponents from "../../config/MarkdownComponents";
 import LibIcon from "../../components/LibIcon";
+import { ACCENT, accentAlpha, BACKGROUND, FONT, panel } from "../../theme";
+
+// Turns "[E] - Open bank" / "[E] Open bank" into a key badge + text
+const KEY_PATTERN = /^\s*\[([^\]]{1,10})\]\s*[-–:]?\s*/;
 
 const useStyles = createStyles((theme, params: { position?: TextUiPosition }) => ({
   wrapper: {
@@ -20,14 +24,43 @@ const useStyles = createStyles((theme, params: { position?: TextUiPosition }) =>
       params.position === "right-center" ? "flex-end" : params.position === "left-center" ? "flex-start" : "center",
   },
   container: {
-    fontSize: 16,
-    padding: 12,
+    ...panel(theme),
+    fontSize: 14,
+    fontWeight: 500,
+    padding: 6,
+    paddingRight: 14,
     margin: 8,
-    backgroundColor: theme.colors.dark[6],
-    color: theme.colors.dark[0],
-    fontFamily: "Roboto",
+    minHeight: 42,
+    display: "flex",
+    alignItems: "center",
+  },
+  key: {
+    minWidth: 30,
+    height: 30,
+    padding: "0 8px",
     borderRadius: theme.radius.sm,
-    boxShadow: theme.shadows.sm,
+    backgroundColor: ACCENT,
+    color: BACKGROUND,
+    fontFamily: FONT,
+    fontWeight: 700,
+    fontSize: 14,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: `0 0 12px ${accentAlpha(0.5)}`,
+    textTransform: "uppercase",
+  },
+  iconBox: {
+    width: 30,
+    height: 30,
+    borderRadius: theme.radius.sm,
+    backgroundColor: accentAlpha(0.14),
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  text: {
+    "& p": { margin: 0 },
   },
 }));
 
@@ -47,27 +80,52 @@ const TextUI: React.FC = () => {
 
   useNuiEvent("textUiHide", () => setVisible(false));
 
+  // Each line may start with its own key, e.g. "[E] - Open locker  \n[G] - Something else"
+  const lines = data.text.split("\n").map((line) => {
+    const match = line.match(KEY_PATTERN);
+    return { key: match?.[1], text: (match ? line.slice(match[0].length) : line).trimEnd() };
+  });
+  const hasKeys = lines.some((line) => line.key);
+
   return (
     <>
       <Box className={classes.wrapper}>
         <ScaleFade visible={visible}>
           <Box style={data.style} className={classes.container}>
-            <Group spacing={12}>
+            <Group spacing={10} noWrap>
               {data.icon && (
-                <LibIcon
-                  icon={data.icon}
-                  fixedWidth
-                  size="lg"
-                  animation={data.iconAnimation}
-                  style={{
-                    color: data.iconColor,
-                    alignSelf: !data.alignIcon || data.alignIcon === "center" ? "center" : "start",
-                  }}
-                />
+                <Box
+                  className={classes.iconBox}
+                  style={{ alignSelf: !data.alignIcon || data.alignIcon === "center" ? "center" : "start" }}
+                >
+                  <LibIcon
+                    icon={data.icon}
+                    fixedWidth
+                    animation={data.iconAnimation}
+                    style={{ color: data.iconColor || ACCENT }}
+                  />
+                </Box>
               )}
-              <ReactMarkdown components={MarkdownComponents} remarkPlugins={[remarkGfm]}>
-                {data.text}
-              </ReactMarkdown>
+              {hasKeys ? (
+                <Stack spacing={6}>
+                  {lines.map((line, index) => (
+                    <Group key={index} spacing={10} noWrap>
+                      {line.key && <Box className={classes.key}>{line.key}</Box>}
+                      <Box className={classes.text}>
+                        <ReactMarkdown components={MarkdownComponents} remarkPlugins={[remarkGfm]}>
+                          {line.text}
+                        </ReactMarkdown>
+                      </Box>
+                    </Group>
+                  ))}
+                </Stack>
+              ) : (
+                <Box className={classes.text} pl={!data.icon ? 8 : 0}>
+                  <ReactMarkdown components={MarkdownComponents} remarkPlugins={[remarkGfm]}>
+                    {data.text}
+                  </ReactMarkdown>
+                </Box>
+              )}
             </Group>
           </Box>
         </ScaleFade>

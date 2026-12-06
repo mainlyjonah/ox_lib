@@ -1,4 +1,5 @@
 import { Checkbox, createStyles } from "@mantine/core";
+import { ACCENT, BACKGROUND } from "../../../theme";
 
 const useStyles = createStyles((theme) => ({
   root: {
@@ -7,11 +8,12 @@ const useStyles = createStyles((theme) => ({
   },
   input: {
     backgroundColor: theme.colors.dark[7],
-    "&:checked": { backgroundColor: theme.colors.dark[2], borderColor: theme.colors.dark[2] },
+    borderColor: theme.colors.dark[4],
+    "&:checked": { backgroundColor: ACCENT, borderColor: ACCENT },
   },
   inner: {
     "> svg > path": {
-      fill: theme.colors.dark[6],
+      fill: BACKGROUND,
     },
   },
 }));

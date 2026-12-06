@@ -27,7 +27,9 @@ const App: React.FC = () => {
   fetchNui("init");
 
   return (
-    <MantineProvider withNormalizeCSS withGlobalStyles theme={{ ...theme, ...config }}>
+    // The server branding (theme) always wins over the ox:primaryColor / ox:primaryShade convars,
+    // so every UI keeps the same accent colour.
+    <MantineProvider withNormalizeCSS withGlobalStyles theme={{ ...config, ...theme }}>
       <Progressbar />
       <CircleProgressbar />
       <Notifications />

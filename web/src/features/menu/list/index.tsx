@@ -7,12 +7,12 @@ import FocusTrap from "focus-trap-react";
 import { fetchNui } from "../../../utils/fetchNui";
 import type { MenuPosition, MenuSettings } from "../../../typings";
 import LibIcon from "../../../components/LibIcon";
+import { ACCENT, FONT, panel } from "../../../theme";
 
 const useStyles = createStyles((theme, params: { position?: MenuPosition; itemCount: number; selected: number }) => ({
   tooltip: {
-    backgroundColor: theme.colors.dark[6],
-    color: theme.colors.dark[2],
-    borderRadius: theme.radius.sm,
+    ...panel(theme),
+    color: theme.colors.dark[1],
     maxWidth: 350,
     whiteSpace: "normal",
   },
@@ -26,7 +26,7 @@ const useStyles = createStyles((theme, params: { position?: MenuPosition; itemCo
     right: params.position === "top-right" || params.position === "bottom-right" ? 1 : undefined,
     left: params.position === "bottom-left" ? 1 : undefined,
     bottom: params.position === "bottom-left" || params.position === "bottom-right" ? 1 : undefined,
-    fontFamily: "Roboto",
+    fontFamily: FONT,
     width: 384,
   },
   buttonsWrapper: {
@@ -34,19 +34,23 @@ const useStyles = createStyles((theme, params: { position?: MenuPosition; itemCo
     maxHeight: 415,
     overflow: "hidden",
     borderRadius: params.itemCount <= 6 || params.selected === params.itemCount - 1 ? theme.radius.md : undefined,
-    backgroundColor: theme.colors.dark[8],
+    backgroundColor: "rgba(18, 18, 22, 0.94)",
+    border: `1px solid ${theme.colors.dark[5]}`,
+    borderTop: "none",
     borderTopLeftRadius: 0,
     borderTopRightRadius: 0,
   },
   scrollArrow: {
-    backgroundColor: theme.colors.dark[8],
+    backgroundColor: "rgba(18, 18, 22, 0.94)",
+    border: `1px solid ${theme.colors.dark[5]}`,
+    borderTop: "none",
     textAlign: "center",
     borderBottomLeftRadius: theme.radius.md,
     borderBottomRightRadius: theme.radius.md,
     height: 25,
   },
   scrollArrowIcon: {
-    color: theme.colors.dark[2],
+    color: ACCENT,
     fontSize: 20,
   },
 }));
@@ -147,8 +151,8 @@ const ListMenu: React.FC = () => {
         menu.items[selected].values
           ? indexStates[selected]
           : menu.items[selected].checked
-            ? checkedStates[selected]
-            : null,
+          ? checkedStates[selected]
+          : null,
         menu.items[selected].values ? "isScroll" : menu.items[selected].checked ? "isCheck" : null,
       ]).catch();
     }, 100);

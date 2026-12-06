@@ -6,6 +6,7 @@ import { isIconUrl } from "../../../../utils/isIconUrl";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import MarkdownComponents from "../../../../config/MarkdownComponents";
 import LibIcon from "../../../../components/LibIcon";
+import { ACCENT, accentAlpha, FONT, panel } from "../../../../theme";
 
 const openMenu = (id: string | undefined) => {
   fetchNui<ContextMenuProps>("openContext", { id: id, back: false });
@@ -23,17 +24,27 @@ const useStyles = createStyles((theme, params: { disabled?: boolean; readOnly?: 
     width: "100%",
     color: params.disabled ? theme.colors.dark[3] : theme.colors.dark[0],
     whiteSpace: "pre-wrap",
+    fontFamily: FONT,
+    fontWeight: 500,
   },
   button: {
+    ...panel(theme),
+    position: "relative",
     height: "fit-content",
     width: "100%",
-    padding: 10,
+    padding: "10px 12px",
+    transition: "background-color 120ms ease, border-color 120ms ease",
     "&:hover": {
-      backgroundColor: params.readOnly ? theme.colors.dark[6] : undefined,
+      backgroundColor: params.readOnly ? "rgba(18, 18, 22, 0.94)" : accentAlpha(0.1),
+      borderColor: params.readOnly ? theme.colors.dark[5] : ACCENT,
       cursor: params.readOnly ? "unset" : "pointer",
     },
     "&:active": {
       transform: params.readOnly ? "unset" : undefined,
+    },
+    "&:disabled, &[data-disabled]": {
+      ...panel(theme),
+      opacity: 0.55,
     },
   },
   iconImage: {
@@ -42,14 +53,14 @@ const useStyles = createStyles((theme, params: { disabled?: boolean; readOnly?: 
   description: {
     color: params.disabled ? theme.colors.dark[3] : theme.colors.dark[2],
     fontSize: 12,
+    fontWeight: 400,
   },
   dropdown: {
+    ...panel(theme),
     padding: 10,
-    color: theme.colors.dark[0],
-    fontSize: 14,
+    fontSize: 13,
     maxWidth: 256,
     width: "fit-content",
-    border: "none",
   },
   buttonStack: {
     gap: 4,
@@ -69,6 +80,7 @@ const useStyles = createStyles((theme, params: { disabled?: boolean; readOnly?: 
     overflowWrap: "break-word",
   },
   buttonArrowContainer: {
+    color: ACCENT,
     justifyContent: "center",
     alignItems: "center",
     width: 25,
@@ -116,7 +128,7 @@ const ContextButton: React.FC<{
                             icon={button.icon as IconProp}
                             fixedWidth
                             size="lg"
-                            style={{ color: button.iconColor }}
+                            style={{ color: button.iconColor || ACCENT }}
                             animation={button.iconAnimation}
                           />
                         )}
@@ -133,7 +145,7 @@ const ContextButton: React.FC<{
                   </Text>
                 )}
                 {button.progress !== undefined && (
-                  <Progress value={button.progress} size="sm" color={button.colorScheme || "dark.3"} />
+                  <Progress value={button.progress} size="sm" color={button.colorScheme || "brand"} />
                 )}
               </Stack>
               {(button.menu || button.arrow) && button.arrow !== false && (
@@ -161,7 +173,7 @@ const ContextButton: React.FC<{
                     <Progress
                       value={metadata.progress}
                       size="sm"
-                      color={metadata.colorScheme || button.colorScheme || "dark.3"}
+                      color={metadata.colorScheme || button.colorScheme || "brand"}
                     />
                   )}
                 </>

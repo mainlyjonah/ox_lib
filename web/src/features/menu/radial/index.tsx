@@ -8,6 +8,7 @@ import ScaleFade from "../../../transitions/ScaleFade";
 import type { RadialMenuItem } from "../../../typings";
 import { useLocales } from "../../../providers/LocaleProvider";
 import LibIcon from "../../../components/LibIcon";
+import { ACCENT, accentAlpha, BACKGROUND, FONT } from "../../../theme";
 
 const useStyles = createStyles((theme) => ({
   wrapper: {
@@ -17,32 +18,45 @@ const useStyles = createStyles((theme) => ({
     transform: "translate(-50%, -50%)",
   },
   sector: {
-    fill: theme.colors.dark[6],
-    color: theme.colors.dark[0],
+    fill: "rgba(18, 18, 22, 0.92)",
+    color: ACCENT,
+    transition: "fill 120ms ease",
 
-    "&:hover": {
-      fill: theme.fn.primaryColor(),
-      cursor: "pointer",
-      "> g > text, > g > svg > path": {
-        fill: "#fff",
-      },
-    },
     "> g > text": {
       fill: theme.colors.dark[0],
+      fontFamily: FONT,
+      fontWeight: 500,
       strokeWidth: 0,
+      transition: "fill 120ms ease",
+    },
+    "&:hover": {
+      fill: "rgba(30, 58, 52, 0.95)",
+      cursor: "pointer",
+      "> g > text": {
+        fill: ACCENT,
+      },
     },
   },
   backgroundCircle: {
-    fill: theme.colors.dark[6],
+    // visible through the 1px gaps between sectors -> separator lines
+    fill: theme.colors.dark[5],
+  },
+  outerRing: {
+    fill: "none",
+    stroke: accentAlpha(0.35),
+    strokeWidth: 1.5,
+    pointerEvents: "none",
+    filter: `drop-shadow(0 0 6px ${accentAlpha(0.45)})`,
   },
   centerCircle: {
-    fill: theme.fn.primaryColor(),
-    color: "#fff",
-    stroke: theme.colors.dark[6],
-    strokeWidth: 4,
+    fill: BACKGROUND,
+    stroke: ACCENT,
+    strokeWidth: 2,
+    transition: "fill 120ms ease",
+    filter: `drop-shadow(0 0 6px ${accentAlpha(0.5)})`,
     "&:hover": {
       cursor: "pointer",
-      fill: theme.colors[theme.primaryColor][theme.fn.primaryShade() - 1],
+      fill: ACCENT,
     },
   },
   centerIconContainer: {
@@ -51,9 +65,6 @@ const useStyles = createStyles((theme) => ({
     left: "50%",
     transform: "translate(-50%, -50%)",
     pointerEvents: "none",
-  },
-  centerIcon: {
-    color: "#fff",
   },
 }));
 
@@ -89,6 +100,7 @@ const RadialMenu: React.FC = () => {
   const { locale } = useLocales();
   const newDimension = 350 * 1.1025;
   const [visible, setVisible] = useState(false);
+  const [centerHovered, setCenterHovered] = useState(false);
   const [menuItems, setMenuItems] = useState<RadialMenuItem[]>([]);
   const [menu, setMenu] = useState<{ items: RadialMenuItem[]; sub?: boolean; page: number }>({
     items: [],
@@ -120,6 +132,7 @@ const RadialMenu: React.FC = () => {
   }, [menu.items, menu.page]);
 
   useNuiEvent("openRadialMenu", async (data: { items: RadialMenuItem[]; sub?: boolean; option?: string } | false) => {
+    setCenterHovered(false);
     if (!data) return setVisible(false);
     let initialPage = 1;
     if (data.option) {
@@ -224,6 +237,7 @@ const RadialMenu: React.FC = () => {
                 </g>
               );
             })}
+            <circle cx={175} cy={175} r={174.5} className={classes.outerRing} />
             <g
               transform={`translate(175, 175)`}
               onClick={async () => {
@@ -237,15 +251,19 @@ const RadialMenu: React.FC = () => {
                 }
               }}
             >
-              <circle r={28} className={classes.centerCircle} />
+              <circle
+                r={28}
+                className={classes.centerCircle}
+                onMouseEnter={() => setCenterHovered(true)}
+                onMouseLeave={() => setCenterHovered(false)}
+              />
             </g>
           </svg>
           <div className={classes.centerIconContainer}>
             <LibIcon
               icon={!menu.sub && menu.page < 2 ? "xmark" : "arrow-rotate-left"}
               fixedWidth
-              className={classes.centerIcon}
-              color="#fff"
+              color={centerHovered ? BACKGROUND : ACCENT}
               size="2x"
             />
           </div>

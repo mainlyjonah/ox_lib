@@ -1,3 +1,33 @@
+/* Poppins (SIL OFL 1.1, see public/fonts/Poppins-OFL.txt) */
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-400.woff2") format("woff2");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-500.woff2") format("woff2");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-600.woff2") format("woff2");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-700.woff2") format("woff2");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 700;
+}
+
 /* Thin 100 */
 @font-face {
   font-family: "Roboto";
@@ -294,9 +324,8 @@ html {
 body {
   background: none !important;
   margin: 0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
-    "Helvetica Neue", sans-serif;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell",
+    "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   height: 100vh;
@@ -314,6 +343,15 @@ p {
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@keyframes progress-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
 }
 
 @keyframes progress-bar {

@@ -1,12 +1,18 @@
 import { Box, createStyles, Text } from "@mantine/core";
 import React from "react";
+import { accentAlpha, ACCENT, FONT } from "../../../theme";
 
 const useStyles = createStyles((theme) => ({
   container: {
+    position: "relative",
     textAlign: "center",
     borderTopLeftRadius: theme.radius.md,
     borderTopRightRadius: theme.radius.md,
-    backgroundColor: theme.colors.dark[6],
+    backgroundColor: "rgba(18, 18, 22, 0.94)",
+    backgroundImage: `linear-gradient(180deg, ${accentAlpha(0.14)} 0%, transparent 100%)`,
+    border: `1px solid ${theme.colors.dark[5]}`,
+    borderBottom: `2px solid ${ACCENT}`,
+    boxShadow: `0 2px 12px ${accentAlpha(0.25)}`,
     height: 60,
     width: 384,
     display: "flex",
@@ -14,9 +20,12 @@ const useStyles = createStyles((theme) => ({
     alignItems: "center",
   },
   heading: {
-    fontSize: 24,
+    fontFamily: FONT,
+    fontSize: 20,
+    letterSpacing: 1,
     textTransform: "uppercase",
-    fontWeight: 500,
+    fontWeight: 600,
+    color: theme.colors.dark[0],
   },
 }));
 

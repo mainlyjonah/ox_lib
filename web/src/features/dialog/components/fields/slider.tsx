@@ -32,8 +32,9 @@ const SliderField: React.FC<Props> = (props) => {
         step={props.row.step}
         disabled={props.row.disabled}
         marks={[
-          { value: props.row.min ?? 0, label: props.row.min ?? 0 },
-          { value: props.row.max ?? 100, label: props.row.max ?? 100 },
+          // labels as strings: a numeric 0 label is falsy and would render unstyled
+          { value: props.row.min ?? 0, label: String(props.row.min ?? 0) },
+          { value: props.row.max ?? 100, label: String(props.row.max ?? 100) },
         ]}
       />
     </Box>
